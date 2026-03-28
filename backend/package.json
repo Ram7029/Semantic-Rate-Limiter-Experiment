@@ -1,0 +1,26 @@
+{
+  "name": "semantic-rate-limiter-backend",
+  "version": "1.0.0",
+  "description": "GraphQL API with static and semantic rate limiters for research benchmarking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node db.js seed",
+    "start:baseline": "LIMITER_MODE=baseline node server.js",
+    "start:semantic": "LIMITER_MODE=semantic node server.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.0",
+    "@graphql-tools/schema": "^10.0.31",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "graphql": "^16.9.0",
+    "graphql-query-complexity": "^0.12.0",
+    "graphql-tag": "^2.12.6",
+    "ioredis": "^5.4.1",
+    "lru-cache": "^11.2.7",
+    "pg": "^8.13.0",
+    "pidusage": "^3.0.2",
+    "uuid": "^10.0.0"
+  }
+}

@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: srl-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: srl_user
+      POSTGRES_PASSWORD: srl_pass
+      POSTGRES_DB: srl_ecommerce
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Tuned for stress testing on low-end hardware
+    command: >
+      postgres
+        -c shared_buffers=128MB
+        -c work_mem=4MB
+        -c max_connections=200
+        -c log_min_duration_statement=0
+
+  redis:
+    image: redis:7-alpine
+    container_name: srl-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
+
+volumes:
+  pgdata:
